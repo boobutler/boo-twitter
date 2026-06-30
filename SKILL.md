@@ -32,6 +32,20 @@ x-cli user timeline openai --max 10
 
 If x-cli fails, use `browser_navigate` to the tweet URL + `browser_snapshot` to read.
 
+## Optional Hermes Tweet Companion
+
+For Hermes sessions that should use a native plugin route instead of local
+cookies or browser fallback, install `hermes-tweet/SKILL.md` and enable the
+Hermes Tweet plugin:
+
+```bash
+hermes plugins install Xquik-dev/hermes-tweet --enable
+rsync -a hermes-tweet/ ~/.hermes/skills/social-media/hermes-tweet/
+```
+
+Keep `XQUIK_API_KEY` in the Hermes runtime environment and keep writes gated by
+`HERMES_TWEET_ENABLE_ACTIONS=true`.
+
 ## Known Issues
 
 - **twikit 2.3.3 broken** (March 2026): Twitter changed JS bundle format. Fix:
